@@ -15,9 +15,9 @@ from courses import (
 )
 from grades import calculate_gpa
 
-# Optional helpers from grades.py with safe fallbacks
 try:
-    from grades import score_to_grade_points
+    from grades import score_to_letter_and_points as score_to_grade_points
+except ImportError:
 except ImportError:
     def score_to_grade_points(score: float):
         if score >= 95:
